@@ -220,3 +220,11 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 .layout-bgphoto .sa{ display:inline-block; margin:0 14px; font-size:46px; line-height:1 }
 .layout-bgphoto .sc{ font-size:22px; line-height:1.45; font-weight:400; margin-top:6px }
 .layout-bgphoto .sc .arrw{ font-size:22px; margin:0 3px }
+/* stat slide v2: smaller figures (headline stays the hero), larger captions */
+.layout-bgphoto .sn{ font-size:52px }
+.layout-bgphoto .sa{ font-size:42px }
+.layout-bgphoto .sc{ font-size:24px }
+.layout-bgphoto .sc .arrw{ font-size:24px }
+.layout-bgphoto .sc{ font-size:23px; line-height:1.42; text-wrap:pretty }
+.layout-bgphoto .sc .arrw{ font-size:23px }
+.layout-bgphoto .stat + .stat{ margin-top:22px; padding-top:20px }

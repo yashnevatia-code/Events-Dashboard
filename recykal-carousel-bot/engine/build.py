@@ -40,9 +40,13 @@ def esc(s): return html.escape(str(s), quote=False)
 
 ARR_INLINE = '<svg class="arrw" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#049769" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="to"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
 
+def _arrows(t):
+    t = re.sub(r"(\S+) \u2192", lambda m: f'<span style="white-space:nowrap">{m.group(1)}&nbsp;{ARR_INLINE}</span>', t)
+    return t.replace("\u2192", ARR_INLINE)
+
 def emph(s, cls):
     """escape, then turn **phrase** into a green highlight span; an arrow character becomes a drawn arrow (the font has no arrow glyph)."""
-    return re.sub(r"\*\*(.+?)\*\*", lambda m: f'<span class="{cls}">{m.group(1)}</span>', esc(s), flags=re.S).replace("\n", "<br>").replace("\u2192", ARR_INLINE)
+    return _arrows(re.sub(r"\*\*(.+?)\*\*", lambda m: f'<span class="{cls}">{m.group(1)}</span>', esc(s), flags=re.S).replace("\n", "<br>"))
 
 def paras(body):
     if not body: return []
