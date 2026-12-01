@@ -121,6 +121,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     sstyle = f' style="{";".join(ss)}"' if ss else ""
     ground = f'<div class="ground" style="opacity:{s["ground"]}"></div>' if s.get("ground") else ""     # soft floor shadow where the photo is blown out
     vstyle = ""
+    lowveil = ""
     if s.get("veil_low") is not None:    # ease the white fade off below the copy so more of the photo shows in the lower-left
         m = f"linear-gradient(180deg,#000 0,#000 {s.get('veil_low_from', 62)}%,rgba(0,0,0,{s['veil_low']}) {s.get('veil_low_to', 82)}%)"
         vstyle = f' style="-webkit-mask-image:{m};mask-image:{m}"'
@@ -139,6 +140,13 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
             head = (f"radial-gradient(ellipse {hd['rx']}px {hd['ry']}px at {hd['cx']}px {hd['cy']}px,"
                     f"rgba(255,255,255,{ha}) 0%,rgba(255,255,255,{ha*.8:.2f}) 30%,rgba(255,255,255,{ha*.35:.2f}) 65%,rgba(255,255,255,0) 100%),")
         vstyle = f' style="background:{head}{logo},linear-gradient(90deg,{g})"'
+        if vs.get("lower"):      # below y0 (where there is no text) use a shorter fade so the photo shows closer to the copy
+            lo = vs["lower"]; y0, f_, h2, e2 = [float(lo[k]) for k in ("y0", "fade", "hold", "end")]
+            stops2 = ",".join(f"rgba(255,255,255,{1 - (t*t*(3-2*t)):.3f}) {h2 + (e2-h2)*t:.0f}px" for t in [k/8 for k in range(9)])
+            gm = f"linear-gradient(180deg,#000 0,#000 {y0:.0f}px,transparent {y0 + f_:.0f}px)"
+            vstyle = vstyle[:-1] + f';-webkit-mask-image:{gm};mask-image:{gm}"'
+            gl = f"linear-gradient(180deg,transparent {y0:.0f}px,#000 {y0 + f_:.0f}px)"
+            lowveil = f'<div class="veil" style="background:linear-gradient(90deg,#fff 0,#fff {h2:.0f}px,{stops2});-webkit-mask-image:{gl};mask-image:{gl}"></div>'
     elif s.get("veil_solid"):      # solid white up to the end of the text column, then a short eased fade: text never sits on the photo
         a = float(s["veil_solid"]); f = float(s.get("veil_fade", 150))
         g = f"#fff 0,#fff {a:.0f}px,rgba(255,255,255,.85) {a+.3*f:.0f}px,rgba(255,255,255,.45) {a+.62*f:.0f}px,rgba(255,255,255,.14) {a+.85*f:.0f}px,rgba(255,255,255,0) {a+f:.0f}px"
@@ -206,7 +214,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
                 gx = f"linear-gradient(90deg,#fff 0,#fff {h:.0f}px,rgba(255,255,255,.55) {h + .4*(e-h):.0f}px,rgba(255,255,255,.18) {h + .75*(e-h):.0f}px,rgba(255,255,255,0) {e:.0f}px)"
                 gy = f"linear-gradient(180deg,transparent {y0 - f_:.0f}px,#000 {y0:.0f}px,#000 {y1:.0f}px,transparent {y1 + f_:.0f}px)"
                 band = f'<div class="veilb" style="background:{gx};-webkit-mask-image:{gy};mask-image:{gy}"></div>'
-            backdrop = f'<div class="bgimg">{inner}</div><div class="veil"{vstyle}></div>{band}<div class="veil2"></div>{ground}'
+            backdrop = f'<div class="bgimg">{inner}</div><div class="veil"{vstyle}></div>{lowveil}{band}<div class="veil2"></div>{ground}'
         main = f'{backdrop}<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
     elif layout == "journey":
         rule_j = '<div class="rule"></div>' if heading else ""

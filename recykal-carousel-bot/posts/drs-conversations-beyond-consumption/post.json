@@ -24,9 +24,15 @@
           "rx": 700,
           "ry": 140,
           "a": 0.85
+        },
+        "lower": {
+          "y0": 720,
+          "fade": 90,
+          "hold": 130,
+          "end": 400
         }
       },
-      "alt": "One empty clear plastic bottle and one empty aluminium can standing side by side on a clean, pale surface.",
+      "alt": "Two friends talking at a cafe table; on the table are one empty clear plastic bottle and one empty aluminium can.",
       "heading_width": 720,
       "lead": "What happens to its packaging afterwards matters too.",
       "lead_size": 34,
@@ -83,14 +89,15 @@
       "visual": {
         "image": "images/slide-3.jpg",
         "kind": "bg",
-        "mirror_shift": 60
+        "scale": 0.9,
+        "mirror_shift": 90
       },
       "veil_soft": {
         "a": 1.0,
         "hold": 420,
         "end": 780
       },
-      "alt": "A clean waterside path with short grass and one tidy public bin beside calm water, with no litter on the ground."
+      "alt": "Rows of large transparent collection sacks packed with empty plastic bottles, neatly arranged in a clean, bright collection point."
     },
     {
       "heading": "MAKING THE RETURN\nPART OF **EVERYDAY\nBEHAVIOUR.**",
