@@ -108,8 +108,10 @@
       ],
       "callout": {
         "style": "fill",
-        "icon": "scale",
-        "text": "It's about **encouraging a habit** where returning becomes as familiar as consuming."
+        "icon": "repeat3",
+        "text": "It's about **encouraging a habit** where returning becomes as familiar as consuming.",
+        "icon_size": 50,
+        "icon_sw": 2.8
       },
       "visual": {
         "image": "images/slide-4.jpg",

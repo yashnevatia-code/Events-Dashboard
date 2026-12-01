@@ -56,7 +56,7 @@ def paras(body):
 # ───────────────────────────── slide rendering ─────────────────────────────
 def callout_html(c):
     style = c.get("style", "line")
-    ic = L.icon(c.get("icon", "arrow"), 32, 32, size=34, sw=3.4, color=("#fff" if style == "line" else L.G))
+    ic = L.icon(c.get("icon", "arrow"), 32, 32, size=c.get("icon_size", 34), sw=c.get("icon_sw", 3.4), color=("#fff" if style == "line" else L.G))
     size = c.get("size")
     fs = size or 25      # the page script shrinks it (min 22) if it would run to 3 lines
     return (f'<div class="box {style}"><div class="ico"><svg width="64" height="64" viewBox="0 0 64 64">{ic}</svg></div>'
