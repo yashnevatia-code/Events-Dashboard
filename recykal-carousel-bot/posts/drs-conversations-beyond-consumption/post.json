@@ -1,0 +1,105 @@
+{
+  "slug": "drs-conversations-beyond-consumption",
+  "title": "Recykal – DRS: Conversations beyond consumption",
+  "progress": true,
+  "slides": [
+    {
+      "heading": "DRS: CONVERSATIONS\\n**BEYOND CONSUMPTION**",
+      "heading_size": 40,
+      "text_width": 470,
+      "body": [
+        "Responsible consumer behaviour doesn't end when a product is used. **What happens to its packaging afterwards matters too.**"
+      ],
+      "visual": {
+        "image": "images/slide-1.jpg",
+        "kind": "bg"
+      },
+      "veil_soft": {
+        "a": 1.0,
+        "hold": 170,
+        "end": 720
+      },
+      "alt": ""
+    },
+    {
+      "heading": "THE RETURN\\n**MATTERS TOO.**",
+      "heading_size": 44,
+      "text_width": 470,
+      "body": [
+        "A Deposit Refund Scheme connects a **nominal refundable deposit** to the return of DRS-eligible packaging.",
+        "Consumers get their deposit back when they return empty packaging, **encouraging them to make returning a part of their everyday behaviour.**"
+      ],
+      "visual": {
+        "image": "images/slide-2.jpg",
+        "kind": "bg"
+      },
+      "veil_soft": {
+        "a": 1.0,
+        "hold": 170,
+        "end": 720
+      },
+      "alt": ""
+    },
+    {
+      "heading": "WHAT DOES THIS\\n**LOOK LIKE IN\\nPRACTICE?**",
+      "heading_size": 44,
+      "text_width": 470,
+      "stats": [
+        {
+          "label": "LITHUANIA",
+          "from": "34%",
+          "to": "74.3%",
+          "caption": "PET bottle collection before DRS \\u2192 Container return rate in the first year of DRS"
+        },
+        {
+          "label": "IRELAND",
+          "from": "49%",
+          "to": "81%",
+          "caption": "Beverage-container collection before DRS \\u2192 Overall collection rate after DRS, including DRS returns and other recycling channels"
+        }
+      ],
+      "visual": {
+        "image": "images/slide-3.jpg",
+        "kind": "bg"
+      },
+      "veil_soft": {
+        "a": 1.0,
+        "hold": 170,
+        "end": 720
+      },
+      "alt": ""
+    },
+    {
+      "heading": "MAKING THE RETURN\\nPART OF **EVERYDAY\\nBEHAVIOUR.**",
+      "heading_size": 44,
+      "text_width": 470,
+      "body": [
+        "DRS is not just about collecting empty packaging."
+      ],
+      "callout": {
+        "style": "fill",
+        "icon": "scale",
+        "text": "It's about **encouraging a habit** where returning becomes as familiar as consuming."
+      },
+      "visual": {
+        "image": "images/slide-4.jpg",
+        "kind": "bg"
+      },
+      "veil_soft": {
+        "a": 1.0,
+        "hold": 170,
+        "end": 720
+      },
+      "alt": ""
+    }
+  ],
+  "caption": "DRS: conversations beyond consumption.\\n\\nResponsible consumer behaviour doesn't end when a product is used. What happens to its packaging afterwards matters too.\\n\\nThe return matters too. A Deposit Refund Scheme connects a nominal refundable deposit to the return of DRS-eligible packaging. Consumers get their deposit back when they return empty packaging, encouraging them to make returning a part of their everyday behaviour.\\n\\nWhat does this look like in practice?\\nLithuania: 34% \\u2192 74.3%. PET bottle collection before DRS \\u2192 container return rate in the first year of DRS.\\nIreland: 49% \\u2192 81%. Beverage-container collection before DRS \\u2192 overall collection rate after DRS, including DRS returns and other recycling channels.\\n\\nMaking the return part of everyday behaviour. DRS is not just about collecting empty packaging. It's about encouraging a habit where returning becomes as familiar as consuming.\\n\\nSwipe through to see how.",
+  "hashtags": [
+    "#DepositRefundScheme",
+    "#DRS",
+    "#CircularEconomy",
+    "#EPR",
+    "#Recycling",
+    "#Recykal"
+  ]
+}

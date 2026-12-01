@@ -38,9 +38,11 @@ TEMPLATE_CHROME = _template_chrome()
 # ───────────────────────────── text helpers ─────────────────────────────
 def esc(s): return html.escape(str(s), quote=False)
 
+ARR_INLINE = '<svg class="arrw" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#049769" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="to"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+
 def emph(s, cls):
-    """escape, then turn **phrase** into a green highlight span."""
-    return re.sub(r"\*\*(.+?)\*\*", lambda m: f'<span class="{cls}">{m.group(1)}</span>', esc(s), flags=re.S).replace("\n", "<br>")
+    """escape, then turn **phrase** into a green highlight span; an arrow character becomes a drawn arrow (the font has no arrow glyph)."""
+    return re.sub(r"\*\*(.+?)\*\*", lambda m: f'<span class="{cls}">{m.group(1)}</span>', esc(s), flags=re.S).replace("\n", "<br>").replace("\u2192", ARR_INLINE)
 
 def paras(body):
     if not body: return []
@@ -148,6 +150,11 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
         bstyle = (bstyle[:-1] if bstyle else ' style="') + f'{";" if bstyle else ""}--bgap:{s["bullet_gap"]}px"'
     if s.get("bullets"):
         body += '<ul class="bul"' + bstyle + '>' + "".join(f"<li>{emph(t, 'g sb')}</li>" for t in s["bullets"]) + "</ul>"
+    if s.get("stats"):       # before -> after figures, one block per country/case
+        body += '<div class="stats">' + "".join(
+            f'<div class="stat"><div class="sl">{esc(st["label"])}</div>'
+            f'<div class="sn">{esc(st["from"])}<span class="sa">{ARR_INLINE}</span><span class="g">{esc(st["to"])}</span></div>'
+            f'<p class="sc">{emph(st["caption"], "g")}</p></div>' for st in s["stats"]) + "</div>"
     if s.get("lead"):        # larger green hook line (e.g. the question that makes people swipe)
         body += f'<p class="lead">{emph(s["lead"], "g")}</p>'
     if s.get("after"):       # paragraph(s) that follow the bullet list
