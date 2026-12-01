@@ -111,7 +111,10 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     if s.get("body_size"): bs.append(f'font-size:{s["body_size"]}px')
     if s.get("text_width"): bs.append(f'max-width:{s["text_width"]}px')       # bg-photo layout: keep copy clear of the photo subject
     bstyle = f' style="{";".join(bs)}"' if bs else ""
-    sstyle = f' style="width:{s["text_width"]}px"' if s.get("text_width") else ""
+    ss = []
+    if s.get("text_width"): ss.append(f'width:{s["text_width"]}px')
+    if s.get("text_top"): ss.append(f'top:{s["text_top"]}px')        # cover / closing slides: block placed lower or centred instead of top-anchored
+    sstyle = f' style="{";".join(ss)}"' if ss else ""
     ground = f'<div class="ground" style="opacity:{s["ground"]}"></div>' if s.get("ground") else ""     # soft floor shadow where the photo is blown out
     vstyle = ""
     if s.get("veil_low") is not None:    # ease the white fade off below the copy so more of the photo shows in the lower-left
@@ -156,7 +159,8 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
             f'<div class="sn">{esc(st["from"])}<span class="sa">{ARR_INLINE}</span><span class="g">{esc(st["to"])}</span></div>'
             f'<p class="sc">{emph(st["caption"], "g")}</p></div>' for st in s["stats"]) + "</div>"
     if s.get("lead"):        # larger green hook line (e.g. the question that makes people swipe)
-        body += f'<p class="lead">{emph(s["lead"], "g")}</p>'
+        ls = f' style="font-size:{s["lead_size"]}px"' if s.get("lead_size") else ""
+        body += f'<p class="lead"{ls}>{emph(s["lead"], "g")}</p>'
     if s.get("after"):       # paragraph(s) that follow the bullet list
         body += f'<div class="body after"{bstyle}>' + "".join(f"<p>{emph(t, 'g sb')}</p>" for t in paras(s["after"])) + "</div>"
     rule = '<div class="rule"></div>' if heading and (body or layout == "statement") else ""
