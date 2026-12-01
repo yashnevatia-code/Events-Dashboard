@@ -145,7 +145,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
             stops2 = ",".join(f"rgba(255,255,255,{1 - (t*t*(3-2*t)):.3f}) {h2 + (e2-h2)*t:.0f}px" for t in [k/8 for k in range(9)])
             gm = f"linear-gradient(180deg,#000 0,#000 {y0:.0f}px,transparent {y0 + f_:.0f}px)"
             vstyle = vstyle[:-1] + f';-webkit-mask-image:{gm};mask-image:{gm}"'
-            gl = f"linear-gradient(180deg,transparent {y0:.0f}px,#000 {y0 + f_:.0f}px)"
+            gl = f"linear-gradient(180deg,transparent {y0 - 2:.0f}px,#000 {y0:.0f}px)"      # opaque from y0: the main veil fades out underneath it, so the pure-white margin never dips
             lowveil = f'<div class="veil" style="background:linear-gradient(90deg,#fff 0,#fff {h2:.0f}px,{stops2});-webkit-mask-image:{gl};mask-image:{gl}"></div>'
     elif s.get("veil_solid"):      # solid white up to the end of the text column, then a short eased fade: text never sits on the photo
         a = float(s["veil_solid"]); f = float(s.get("veil_fade", 150))
