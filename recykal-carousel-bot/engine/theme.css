@@ -228,3 +228,10 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 .layout-bgphoto .sc{ font-size:23px; line-height:1.42; text-wrap:pretty }
 .layout-bgphoto .sc .arrw{ font-size:23px }
 .layout-bgphoto .stat + .stat{ margin-top:22px; padding-top:20px }
+
+/* fact blocks (country + one or more big figures with a caption each) */
+.layout-bgphoto .facts .fi{ margin-top:8px }
+.layout-bgphoto .facts .fi + .fi{ margin-top:14px }
+.layout-bgphoto .facts .sn{ font-size:50px; white-space:nowrap }
+.layout-bgphoto .facts .sn .g{ color:var(--drs) }
+.layout-bgphoto .facts .sc{ font-size:23px; line-height:1.4; margin-top:2px }

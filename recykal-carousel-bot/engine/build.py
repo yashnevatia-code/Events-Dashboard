@@ -157,6 +157,11 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
         bstyle = (bstyle[:-1] if bstyle else ' style="') + f'{";" if bstyle else ""}--bgap:{s["bullet_gap"]}px"'
     if s.get("bullets"):
         body += '<ul class="bul"' + bstyle + '>' + "".join(f"<li>{emph(t, 'g sb')}</li>" for t in s["bullets"]) + "</ul>"
+    if s.get("facts"):       # country blocks with one or more headline figures: {"label", "items": [{"figure", "caption"}]}
+        body += '<div class="stats facts">' + "".join(
+            f'<div class="stat"><div class="sl">{esc(f["label"])}</div>' + "".join(
+                f'<div class="fi"><div class="sn"><span class="g">{esc(it["figure"])}</span></div><p class="sc">{emph(it["caption"], "g")}</p></div>'
+                for it in f["items"]) + '</div>' for f in s["facts"]) + "</div>"
     if s.get("stats"):       # before -> after figures, one block per country/case
         body += '<div class="stats">' + "".join(
             f'<div class="stat"><div class="sl">{esc(st["label"])}</div>'
