@@ -5,101 +5,52 @@
  "slides": [
   {
    "heading": "FIVE TERMS THAT\nHELP EXPLAIN A\n**DEPOSIT REFUND SCHEME**",
-   "heading_size": 52,
+   "heading_size": 60,
    "heading_width": 980,
    "body": [
     "A Deposit Refund Scheme (DRS) allows consumers to reclaim a **refundable deposit** when they return eligible empty packaging. These five terms explain how it works."
    ],
-   "body_size": 27,
-   "route": {
-    "mode": "cover",
-    "stations": [
-     {
-      "art": "deposit",
-      "num": "01"
-     },
-     {
-      "art": "eligible",
-      "num": "02"
-     },
-     {
-      "art": "return",
-      "num": "03"
-     },
-     {
-      "art": "refund",
-      "num": "04"
-     },
-     {
-      "art": "rate",
-      "num": "05"
-     }
-    ]
-   }
+   "body_size": 28,
+   "nums": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+   ]
   },
   {
-   "route": {
-    "stations": [
-     {
-      "art": "deposit",
-      "num": "01"
-     },
-     {
-      "art": "eligible",
-      "num": "02"
-     }
-    ]
-   },
-   "terms": [
+   "entries": [
     {
+     "num": "01",
      "term": "DEPOSIT",
      "text": "A small, **refundable amount** added to the price of an eligible product when it is bought. **It is not a fee.** It is paid back when the empty packaging is returned."
     },
     {
+     "num": "02",
      "term": "DRS-ELIGIBLE PACKAGING",
      "text": "The bottles, cans and other packaging formats included in a scheme. What qualifies depends on **the scheme's rules**, including the materials and types of packaging it covers."
     }
    ]
   },
   {
-   "route": {
-    "stations": [
-     {
-      "art": "return",
-      "num": "03"
-     },
-     {
-      "art": "refund",
-      "num": "04"
-     }
-    ]
-   },
-   "terms": [
+   "entries": [
     {
+     "num": "03",
      "term": "RETURN POINT",
      "text": "Where consumers **hand back their empty, eligible packaging**, such as a shop counter, a collection station or a reverse vending machine (RVM)."
     },
     {
+     "num": "04",
      "term": "REFUND",
      "text": "The deposit **paid back to the consumer** when eligible packaging is returned. It gives consumers **a meaningful reason to return.**"
     }
    ]
   },
   {
-   "route": {
-    "end": true,
-    "stations": [
-     {
-      "art": "rate",
-      "num": "05"
-     },
-     {
-      "art": "loop"
-     }
-    ]
-   },
-   "terms": [
+   "entries": [
     {
+     "num": "05",
      "term": "RETURN RATE",
      "text": "The percentage of eligible packaging sold or placed on the market that is **eventually returned** through the scheme. It indicates how much of the packaging covered by the scheme is being brought back."
     }

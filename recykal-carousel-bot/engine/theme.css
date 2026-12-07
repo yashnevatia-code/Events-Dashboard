@@ -277,3 +277,25 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 .rclose{ margin-top:0; height:340px; box-sizing:border-box; background:var(--drs); border-radius:26px; padding:0 40px; justify-content:center; color:#fff }
 .rclose p{ font-weight:600; font-size:30px; line-height:1.42 }
 .rclose .g{ color:#fff; font-weight:800; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; text-decoration-skip-ink:none }
+
+/* ── entries layout: minimal, outline numerals ── */
+.layout-entries .dots{ right:122px; bottom:67px }
+.layout-entries .dots span{ background:#8fb5a4 }
+.layout-entries .stack{ top:202px; width:940px }
+.ents{ position:absolute; left:50px; top:196px; width:980px }
+.ent{ display:flex; gap:26px; align-items:flex-start; padding:64px 0 68px }
+.ent + .ent{ border-top:2px solid #D5E5DD }
+.ent:first-child{ padding-top:0 }
+.en{ flex:none; width:206px; font-weight:800; font-size:158px; line-height:.76; letter-spacing:-5px; color:transparent; -webkit-text-stroke:3.5px var(--drs); margin-top:6px }
+.eb{ flex:1; padding-top:2px }
+.et{ font-weight:800; font-size:42px; line-height:1.12; letter-spacing:-.2px; text-transform:uppercase }
+.ed{ font-size:28px; line-height:1.5; font-weight:400; margin-top:16px }
+.ed .g{ color:var(--drs); font-weight:600 }
+.ecl .eb p{ font-weight:600; font-size:32px; line-height:1.42 }
+.ecl .g{ font-weight:800 }
+.nums{ position:absolute; left:50px; top:760px; width:980px; display:flex; justify-content:space-between; align-items:center }
+.nums i{ position:absolute; left:0; right:0; top:50%; height:2px; background:#D5E5DD }
+.nums span{ position:relative; background:#fff; padding:0 18px; font-weight:800; font-size:30px; color:var(--drs); letter-spacing:1px }
+.nums span:first-of-type{ padding-left:0 } .nums span:last-child{ padding-right:0 }
+.ents{ top:150px; height:810px; display:flex; flex-direction:column; justify-content:center }
+.ent:last-child{ padding-bottom:0 }

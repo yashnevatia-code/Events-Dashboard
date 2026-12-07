@@ -125,6 +125,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     if v:
         kind, inner = visual_html(v)
     layout = {"tall": "cover", "card": "split", "col": "split", "wide": "statement", "band": "journey", "top": "etop", "bottom": "ebottom", "bg": "bgphoto", None: "text"}[kind]
+    if s.get("entries") or s.get("nums"): layout = "entries"      # minimal typographic slides: outline numerals + term + definition
     if s.get("route"): layout = "route"      # one route across all slides + illustrated station per term
     if s.get("cards") or s.get("strip"): layout = "cards"      # typographic slides: numbered term cards (+ closing panel) or a headline with an icon strip
     hsize = s.get("heading_size")
@@ -238,6 +239,15 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
                 band = f'<div class="veilb" style="background:{gx};-webkit-mask-image:{gy};mask-image:{gy}"></div>'
             backdrop = f'<div class="bgimg">{inner}</div><div class="veil"{vstyle}></div>{lowveil}{band}<div class="veil2"></div>{ground}'
         main = f'{backdrop}<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
+    elif layout == "entries":
+        if s.get("entries"):
+            ents = "".join(f'<div class="ent"><div class="en">{esc(e["num"])}</div><div class="eb"><h2 class="et tx">{esc(e["term"])}</h2><p class="ed tx">{emph(e["text"], "g")}</p></div></div>' for e in s["entries"])
+            if s.get("closing"):
+                ents += f'<div class="ent ecl"><div class="en"></div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
+            main = f'<div class="ents">{ents}</div>'
+        else:
+            main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
+                    '<div class="nums"><i></i>' + "".join(f'<span class="tx">{esc(n)}</span>' for n in s["nums"]) + '</div>')
     elif layout == "route":
         r = s["route"]; cover = r.get("mode") == "cover"
         band = R.band_svg(r, cover)
@@ -368,7 +378,7 @@ def validate(spec):
     sl = spec.get("slides") or []
     if not ((1 if spec.get("draft") else 2) <= len(sl) <= 12): errs.append(f"need 2-12 slides, got {len(sl)}")
     for i, s in enumerate(sl, 1):
-        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards") or s.get("terms")): errs.append(f"slide {i}: no text")
+        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards") or s.get("terms") or s.get("entries")): errs.append(f"slide {i}: no text")
         if s.get("callout") and not s["callout"].get("text"): errs.append(f"slide {i}: callout needs text")
         v = s.get("visual")
         if v and "scene" in v and v["scene"] not in S.SCENES: errs.append(f"slide {i}: unknown scene '{v['scene']}'")
