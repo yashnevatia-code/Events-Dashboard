@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import library as L          # noqa: E402
 import scenes as S           # noqa: E402
+import route as R            # noqa: E402
 
 REPO = ROOT.parent
 ASSETS = ROOT / "assets"
@@ -124,6 +125,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     if v:
         kind, inner = visual_html(v)
     layout = {"tall": "cover", "card": "split", "col": "split", "wide": "statement", "band": "journey", "top": "etop", "bottom": "ebottom", "bg": "bgphoto", None: "text"}[kind]
+    if s.get("route"): layout = "route"      # one route across all slides + illustrated station per term
     if s.get("cards") or s.get("strip"): layout = "cards"      # typographic slides: numbered term cards (+ closing panel) or a headline with an icon strip
     hsize = s.get("heading_size")
     hcls = "h2" if layout == "split" else "h1"
@@ -236,6 +238,16 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
                 band = f'<div class="veilb" style="background:{gx};-webkit-mask-image:{gy};mask-image:{gy}"></div>'
             backdrop = f'<div class="bgimg">{inner}</div><div class="veil"{vstyle}></div>{lowveil}{band}<div class="veil2"></div>{ground}'
         main = f'{backdrop}<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
+    elif layout == "route":
+        r = s["route"]; cover = r.get("mode") == "cover"
+        band = R.band_svg(r, cover)
+        if cover:
+            main = band + f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
+        else:
+            cols = "".join(f'<div class="rcol"><h2 class="rterm tx">{esc(c["term"])}</h2><p class="rdef tx">{emph(c["text"], "g")}</p></div>' for c in s["terms"])
+            if s.get("closing"):
+                cols += f'<div class="rcol rclose"><p class="tx">{emph(s["closing"], "g")}</p></div>'
+            main = band + f'<div class="rcols">{cols}</div>'
     elif layout == "cards":
         if s.get("cards"):
             main = ('<div class="cards">' + "".join(card_html(c) for c in s["cards"])
@@ -356,7 +368,7 @@ def validate(spec):
     sl = spec.get("slides") or []
     if not ((1 if spec.get("draft") else 2) <= len(sl) <= 12): errs.append(f"need 2-12 slides, got {len(sl)}")
     for i, s in enumerate(sl, 1):
-        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards")): errs.append(f"slide {i}: no text")
+        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards") or s.get("terms")): errs.append(f"slide {i}: no text")
         if s.get("callout") and not s["callout"].get("text"): errs.append(f"slide {i}: callout needs text")
         v = s.get("visual")
         if v and "scene" in v and v["scene"] not in S.SCENES: errs.append(f"slide {i}: unknown scene '{v['scene']}'")

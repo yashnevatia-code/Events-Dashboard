@@ -64,6 +64,11 @@ OBJECTS = {
       <circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2.5" opacity=".55"/>
       <text x="50" y="68" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="52" fill="#fff">₹</text>'''),
 
+    "coin8": (100, 100, f'''
+      <circle cx="50" cy="50" r="48" fill="{G}"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2.5" opacity=".55"/>
+      <text x="50" y="68" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="52" fill="#fff">₹</text>'''),
+
     "crate": (170, 120, f'''
       <rect x="22" y="6" width="22" height="46" rx="6" fill="url(#glass)" stroke="{LINE_G}" stroke-width="2.5"/>
       <rect x="29" y="0" width="8" height="10" rx="2" fill="{G}"/>

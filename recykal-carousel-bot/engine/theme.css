@@ -263,3 +263,17 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 .sn2{ font-weight:600; font-size:28px; color:var(--drs); letter-spacing:1px }
 .layout-cards .dots{ right:122px; bottom:67px }
 .layout-cards .dots span{ background:#8fb5a4 }
+
+/* ── route layout ── */
+.layout-route .route{ position:absolute; left:0; top:0 }
+.layout-route .stack{ top:540px; width:980px }
+.layout-route .dots{ right:122px; bottom:67px }
+.layout-route .dots span{ background:#8fb5a4 }
+.rcols{ position:absolute; left:50px; top:534px; width:980px; display:flex; gap:60px; align-items:stretch }
+.rcol{ width:460px; display:flex; flex-direction:column }
+.rterm{ font-weight:800; font-size:34px; line-height:1.16; letter-spacing:-.1px; height:78px; display:flex; align-items:flex-end; text-transform:uppercase }
+.rdef{ font-size:26px; line-height:1.48; font-weight:400; margin-top:14px }
+.rdef .g{ color:var(--drs); font-weight:600 }
+.rclose{ margin-top:0; height:340px; box-sizing:border-box; background:var(--drs); border-radius:26px; padding:0 40px; justify-content:center; color:#fff }
+.rclose p{ font-weight:600; font-size:30px; line-height:1.42 }
+.rclose .g{ color:#fff; font-weight:800; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; text-decoration-skip-ink:none }

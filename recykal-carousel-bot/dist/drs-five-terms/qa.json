@@ -1,9 +1,9 @@
 [
  {
   "slide": 1,
-  "layout": "cards",
-  "heading_px": 56,
-  "body_px": 28,
+  "layout": "route",
+  "heading_px": 52,
+  "body_px": 27,
   "heading_lines": 3,
   "callout_px": null,
   "callout_lines": 0,
@@ -11,7 +11,7 @@
  },
  {
   "slide": 2,
-  "layout": "cards",
+  "layout": "route",
   "heading_px": null,
   "body_px": null,
   "heading_lines": 0,
@@ -21,7 +21,7 @@
  },
  {
   "slide": 3,
-  "layout": "cards",
+  "layout": "route",
   "heading_px": null,
   "body_px": null,
   "heading_lines": 0,
@@ -31,7 +31,7 @@
  },
  {
   "slide": 4,
-  "layout": "cards",
+  "layout": "route",
   "heading_px": null,
   "body_px": null,
   "heading_lines": 0,
