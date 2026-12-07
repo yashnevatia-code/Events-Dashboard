@@ -125,7 +125,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     if v:
         kind, inner = visual_html(v)
     layout = {"tall": "cover", "card": "split", "col": "split", "wide": "statement", "band": "journey", "top": "etop", "bottom": "ebottom", "bg": "bgphoto", None: "text"}[kind]
-    if s.get("entries") or s.get("nums") is not None: layout = "entries"      # minimal typographic slides: outline numerals + term + definition
+    if s.get("entries") or s.get("tiles") or s.get("nums") is not None: layout = "entries"      # minimal typographic slides: outline numerals + term + definition
     if s.get("route"): layout = "route"      # one route across all slides + illustrated station per term
     if s.get("cards") or s.get("strip"): layout = "cards"      # typographic slides: numbered term cards (+ closing panel) or a headline with an icon strip
     hsize = s.get("heading_size")
@@ -241,10 +241,13 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
         main = f'{backdrop}<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
     elif layout == "entries":
         if s.get("entries"):
-            ents = "".join(f'<div class="ent"><div class="en">{esc(e["num"])}</div><div class="eb"><h2 class="et tx">{esc(e["term"])}</h2><p class="ed tx">{emph(e["text"], "g")}</p></div></div>' for e in s["entries"])
+            ents = "".join(f'<div class="ent"><div class="en">{R.tile(e["art"]) if e.get("art") else esc(e["num"])}</div><div class="eb">{('<div class="enum tx">' + esc(e["num"]) + '</div>') if e.get("art") else ""}<h2 class="et tx">{esc(e["term"])}</h2><p class="ed tx">{emph(e["text"], "g")}</p></div></div>' for e in s["entries"])
             if s.get("closing"):
-                ents += f'<div class="ent ecl"><div class="en">{L.icon("repeat3", 75, 78, size=170, sw=5.5, color=L.G).join(["<svg width=\"150\" height=\"150\" viewBox=\"0 0 150 150\" aria-hidden=\"true\">", "</svg>"])}</div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
+                ents += f'<div class="ent ecl"><div class="en">{R.tile("loop", green=True)}</div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
             main = f'<div class="ents">{ents}</div>'
+        elif s.get("tiles"):
+            main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
+                    '<div class="tiles">' + "".join(R.tile(k, 172) for k in s["tiles"]) + '</div>')
         else:
             main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
                     + ('<div class="nums"><i></i>' + "".join(f'<span class="tx">{esc(n)}</span>' for n in s["nums"]) + '</div>' if s["nums"] else ""))

@@ -70,3 +70,26 @@ def band_svg(r, cover=False):
             parts.append(f'<circle cx="{x}" cy="{T}" r="{nr + 8}" fill="#EAF6F0"/><circle cx="{x}" cy="{T}" r="{nr}" fill="{G}"/>'
                          f'<text x="{x}" y="{T + (9 if not cover else 8)}" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600" font-size="{26 if not cover else 21}" fill="#fff" letter-spacing=".5">{s["num"]}</text>')
     return f'<svg class="route" width="1080" height="1080" viewBox="0 0 1080 1080" aria-hidden="true">{"".join(parts)}</svg>'
+
+
+# ───────── small illustrated tiles (minimal layout) ─────────
+def tile(kind, size=210, green=False):
+    s = size; u = s / 180.0
+    bg = G if green else "#EAF6F0"
+    out = [f'<rect width="{s}" height="{s}" rx="{36 * u:.0f}" fill="{bg}"/>']
+    base = 150 * u
+    if kind == "deposit":
+        out += [_o("bottle", 66 * u, base, 134 * u), _o("coin8", 126 * u, base, 74 * u)]
+    elif kind == "eligible":
+        out += [_o("bottle", 50 * u, base, 118 * u), _o("can", 95 * u, base, 74 * u), _o("glass", 136 * u, base, 98 * u)]
+    elif kind == "return":
+        out += [_o("machine", 90 * u, base + 4 * u, 128 * u)]
+    elif kind == "refund":
+        out += [_o("coin8", 90 * u, 124 * u, 66 * u), L.icon("repeat", 90 * u, 90 * u, size=146 * u, sw=5 * u, color=G)]
+    elif kind == "rate":
+        out += [_gauge(90 * u, 164 * u, .74 * u)]
+    elif kind == "loop":
+        out += [L.icon("repeat3", 90 * u, 92 * u, size=130 * u, sw=5.5 * u, color="#fff")]
+    else:
+        raise KeyError(kind)
+    return f'<svg class="tile" width="{s}" height="{s}" viewBox="0 0 {s} {s}" aria-hidden="true">{"".join(out)}</svg>'

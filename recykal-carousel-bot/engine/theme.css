@@ -309,3 +309,13 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 .ecl{ border-top:2px solid #D5E5DD }
 .ecl .eb p{ font-size:36px; text-wrap:balance }
 .ecl .en svg{ margin-top:-14px }
+/* tiles */
+.tile{ display:block }
+.en:has(.tile){ -webkit-text-stroke:0; width:210px; margin-top:0; line-height:0 }
+.enum{ font-weight:600; font-size:24px; letter-spacing:2px; color:var(--drs); margin-bottom:2px }
+.ecl .en{ margin-top:0 } .ecl .en svg{ margin-top:0 }
+.ent{ gap:44px }
+.tiles{ position:absolute; left:50px; top:716px; width:980px; display:flex; justify-content:space-between }
+.ents{ top:190px; justify-content:flex-start }
+.ent{ padding:66px 0 70px }
+.ed{ text-wrap:pretty }
