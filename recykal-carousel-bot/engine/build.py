@@ -243,7 +243,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
         if s.get("entries"):
             ents = "".join(f'<div class="ent"><div class="en">{esc(e["num"])}</div><div class="eb"><h2 class="et tx">{esc(e["term"])}</h2><p class="ed tx">{emph(e["text"], "g")}</p></div></div>' for e in s["entries"])
             if s.get("closing"):
-                ents += f'<div class="ent ecl"><div class="en"></div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
+                ents += f'<div class="ent ecl"><div class="en">{L.icon("repeat3", 75, 78, size=170, sw=5.5, color=L.G).join(["<svg width=\"150\" height=\"150\" viewBox=\"0 0 150 150\" aria-hidden=\"true\">", "</svg>"])}</div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
             main = f'<div class="ents">{ents}</div>'
         else:
             main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
