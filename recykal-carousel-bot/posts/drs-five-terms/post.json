@@ -5,19 +5,14 @@
  "slides": [
   {
    "heading": "FIVE TERMS THAT\nHELP EXPLAIN A\n**DEPOSIT REFUND SCHEME**",
-   "heading_size": 72,
+   "heading_size": 76,
    "heading_width": 980,
    "body": [
     "A Deposit Refund Scheme (DRS) allows consumers to reclaim a **refundable deposit** when they return eligible empty packaging. These five terms explain how it works."
    ],
    "body_size": 30,
-   "nums": [
-    "01",
-    "02",
-    "03",
-    "04",
-    "05"
-   ]
+   "nums": [],
+   "text_top": 310
   },
   {
    "entries": [

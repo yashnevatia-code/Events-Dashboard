@@ -125,7 +125,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     if v:
         kind, inner = visual_html(v)
     layout = {"tall": "cover", "card": "split", "col": "split", "wide": "statement", "band": "journey", "top": "etop", "bottom": "ebottom", "bg": "bgphoto", None: "text"}[kind]
-    if s.get("entries") or s.get("nums"): layout = "entries"      # minimal typographic slides: outline numerals + term + definition
+    if s.get("entries") or s.get("nums") is not None: layout = "entries"      # minimal typographic slides: outline numerals + term + definition
     if s.get("route"): layout = "route"      # one route across all slides + illustrated station per term
     if s.get("cards") or s.get("strip"): layout = "cards"      # typographic slides: numbered term cards (+ closing panel) or a headline with an icon strip
     hsize = s.get("heading_size")
@@ -247,7 +247,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
             main = f'<div class="ents">{ents}</div>'
         else:
             main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
-                    '<div class="nums"><i></i>' + "".join(f'<span class="tx">{esc(n)}</span>' for n in s["nums"]) + '</div>')
+                    + ('<div class="nums"><i></i>' + "".join(f'<span class="tx">{esc(n)}</span>' for n in s["nums"]) + '</div>' if s["nums"] else ""))
     elif layout == "route":
         r = s["route"]; cover = r.get("mode") == "cover"
         band = R.band_svg(r, cover)
