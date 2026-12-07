@@ -99,12 +99,32 @@ def visual_html(v):
         return v.get("kind", "card"), f'<img src="{path.as_uri()}" alt=""{pos}>'
     return S.render(v)
 
+def card_html(c):
+    ic = L.icon(c["icon"], 59, 59, size=58, sw=3.6, color="#fff")
+    return (f'<div class="card"><div class="ci"><svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">{ic}</svg></div>'
+            f'<div class="ct"><div class="num tx">{esc(c["num"])}</div><div class="term tx">{esc(c["term"])}</div>'
+            f'<p class="def tx">{emph(c["text"], "g")}</p></div></div>')
+
+def closing_html(c):
+    ic = L.icon(c.get("icon", "repeat3"), 44, 44, size=46, sw=3.6, color=L.G)
+    return (f'<div class="cpanel"><div class="ci2"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">{ic}</svg></div>'
+            f'<p class="tx">{emph(c["text"], "g")}</p></div>')
+
+def strip_html(items):
+    out = []
+    for it in items:
+        ic = L.icon(it["icon"], 56, 56, size=56, sw=3.6, color="#fff")
+        out.append(f'<div class="si"><div class="sc2"><svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">{ic}</svg></div>'
+                   f'<div class="sn2 tx">{esc(it["num"])}</div></div>')
+    return '<div class="strip"><div class="sline"></div>' + "".join(out) + '</div>'
+
 def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
     v = s.get("visual")
     kind, inner = (None, "")
     if v:
         kind, inner = visual_html(v)
     layout = {"tall": "cover", "card": "split", "col": "split", "wide": "statement", "band": "journey", "top": "etop", "bottom": "ebottom", "bg": "bgphoto", None: "text"}[kind]
+    if s.get("cards") or s.get("strip"): layout = "cards"      # typographic slides: numbered term cards (+ closing panel) or a headline with an icon strip
     hsize = s.get("heading_size")
     hcls = "h2" if layout == "split" else "h1"
     hs = []
@@ -216,6 +236,12 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
                 band = f'<div class="veilb" style="background:{gx};-webkit-mask-image:{gy};mask-image:{gy}"></div>'
             backdrop = f'<div class="bgimg">{inner}</div><div class="veil"{vstyle}></div>{lowveil}{band}<div class="veil2"></div>{ground}'
         main = f'{backdrop}<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
+    elif layout == "cards":
+        if s.get("cards"):
+            main = ('<div class="cards">' + "".join(card_html(c) for c in s["cards"])
+                    + (closing_html(s["closing"]) if s.get("closing") else "") + '</div>')
+        else:
+            main = f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>' + strip_html(s["strip"])
     elif layout == "journey":
         rule_j = '<div class="rule"></div>' if heading else ""
         main = f'<div class="stack">{heading}{rule_j}</div><div class="illus">{inner}</div>' + (f'<div class="jbody">{body}</div>' if body else "")
@@ -302,7 +328,7 @@ def page_html(spec, only=None, flats=None, prep=False):
     flats = flats or {}
     body = "\n".join(render_slide(i + 1, len(slides), s, footer, logo, bool(spec.get("progress")), flats.get(i))
                      for i, s in enumerate(slides) if only is None or i == only)
-    extra = "<style>.stack,.next,.dots,.chrome,.box *{visibility:hidden!important}</style>" if prep else ""
+    extra = "<style>.stack,.next,.dots,.chrome,.box *,.tx{visibility:hidden!important}</style>" if prep else ""
     script = "" if prep else f"<script>{QA_JS}</script>"
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(spec.get("title", spec["slug"]))}</title>'
             f'<style>{fonts_css}\n{css}</style>{extra}</head><body>{L.DEFS}\n{body}\n{script}</body></html>')
@@ -330,7 +356,7 @@ def validate(spec):
     sl = spec.get("slides") or []
     if not ((1 if spec.get("draft") else 2) <= len(sl) <= 12): errs.append(f"need 2-12 slides, got {len(sl)}")
     for i, s in enumerate(sl, 1):
-        if not (s.get("heading") or s.get("body") or s.get("bullets")): errs.append(f"slide {i}: no text")
+        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards")): errs.append(f"slide {i}: no text")
         if s.get("callout") and not s["callout"].get("text"): errs.append(f"slide {i}: callout needs text")
         v = s.get("visual")
         if v and "scene" in v and v["scene"] not in S.SCENES: errs.append(f"slide {i}: unknown scene '{v['scene']}'")

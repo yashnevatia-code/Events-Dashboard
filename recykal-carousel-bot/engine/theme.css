@@ -240,3 +240,26 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 /* fact captions: balanced line breaks (no one-word-or-two-word last lines) and a slightly tighter divider rhythm */
 .layout-bgphoto .facts .sc{ text-wrap:balance }
 .layout-bgphoto .stat + .stat{ margin-top:20px; padding-top:20px }
+
+/* ── typographic "cards" layout: numbered term cards, closing panel, cover icon strip ── */
+.layout-cards .cards{ position:absolute; left:50px; top:190px; width:980px }
+.card{ height:340px; box-sizing:border-box; display:flex; align-items:center; gap:34px; padding:0 44px; background:#EAF6F0; border-radius:30px }
+.card + .card, .card + .cpanel{ margin-top:30px }
+.ci{ flex:none; width:118px; height:118px; border-radius:50%; background:var(--drs); display:flex; align-items:center; justify-content:center }
+.ct{ flex:1 }
+.num{ font-weight:600; font-size:24px; letter-spacing:2px; color:var(--drs) }
+.term{ font-weight:800; font-size:40px; line-height:1.14; margin:4px 0 12px; letter-spacing:-.2px; text-transform:uppercase }
+.def{ font-size:26px; line-height:1.5; font-weight:400 }
+.def .g{ color:var(--drs); font-weight:600 }
+.cpanel{ height:340px; box-sizing:border-box; background:var(--drs); border-radius:30px; padding:0 48px; display:flex; flex-direction:column; justify-content:center; gap:24px; color:#fff }
+.ci2{ width:88px; height:88px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center }
+.cpanel p{ font-weight:600; font-size:32px; line-height:1.4 }
+.cpanel .g{ color:#fff; font-weight:800; text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; text-decoration-skip-ink:none }
+.layout-cards .stack{ top:202px; width:940px }
+.strip{ position:absolute; left:50px; top:690px; width:980px; display:flex; justify-content:space-between }
+.si{ display:flex; flex-direction:column; align-items:center; gap:14px; width:112px; position:relative; z-index:1 }
+.sc2{ width:112px; height:112px; border-radius:50%; background:var(--drs); display:flex; align-items:center; justify-content:center }
+.sline{ position:absolute; left:56px; right:56px; top:54px; height:4px; background:rgba(4,151,105,.35) }
+.sn2{ font-weight:600; font-size:28px; color:var(--drs); letter-spacing:1px }
+.layout-cards .dots{ right:122px; bottom:67px }
+.layout-cards .dots span{ background:#8fb5a4 }

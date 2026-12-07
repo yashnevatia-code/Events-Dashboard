@@ -1,0 +1,93 @@
+{
+ "slug": "drs-five-terms",
+ "title": "Recykal – Five Terms That Help Explain a Deposit Refund Scheme",
+ "progress": true,
+ "slides": [
+  {
+   "heading": "FIVE TERMS THAT\nHELP EXPLAIN A\n**DEPOSIT REFUND SCHEME**",
+   "heading_size": 56,
+   "heading_width": 940,
+   "body": [
+    "A Deposit Refund Scheme (DRS) allows consumers to reclaim a **refundable deposit** when they return eligible empty packaging. These five terms explain how it works."
+   ],
+   "body_size": 28,
+   "strip": [
+    {
+     "num": "01",
+     "icon": "rupee"
+    },
+    {
+     "num": "02",
+     "icon": "bottle"
+    },
+    {
+     "num": "03",
+     "icon": "pin"
+    },
+    {
+     "num": "04",
+     "icon": "repeat"
+    },
+    {
+     "num": "05",
+     "icon": "chart-up"
+    }
+   ]
+  },
+  {
+   "cards": [
+    {
+     "num": "01",
+     "term": "DEPOSIT",
+     "icon": "rupee",
+     "text": "A small, **refundable amount** added to the price of an eligible product when it is bought. **It is not a fee.** It is paid back when the empty packaging is returned."
+    },
+    {
+     "num": "02",
+     "term": "DRS-ELIGIBLE PACKAGING",
+     "icon": "bottle",
+     "text": "The bottles, cans and other packaging formats included in a scheme. What qualifies depends on **the scheme's rules**, including the materials and types of packaging it covers."
+    }
+   ]
+  },
+  {
+   "cards": [
+    {
+     "num": "03",
+     "term": "RETURN POINT",
+     "icon": "pin",
+     "text": "Where consumers **hand back their empty, eligible packaging**, such as a shop counter, a collection station or a reverse vending machine (RVM)."
+    },
+    {
+     "num": "04",
+     "term": "REFUND",
+     "icon": "repeat",
+     "text": "The deposit **paid back to the consumer** when eligible packaging is returned. It gives consumers **a meaningful reason to return.**"
+    }
+   ]
+  },
+  {
+   "cards": [
+    {
+     "num": "05",
+     "term": "RETURN RATE",
+     "icon": "chart-up",
+     "text": "The percentage of eligible packaging sold or placed on the market that is **eventually returned** through the scheme. It indicates how much of the packaging covered by the scheme is being brought back."
+    }
+   ],
+   "closing": {
+    "icon": "repeat3",
+    "text": "The terminology may vary across schemes, but these five terms provide **a starting point** for understanding the key elements of a Deposit Refund Scheme."
+   }
+  }
+ ],
+ "caption": "Five terms that help explain a Deposit Refund Scheme.\n\nA Deposit Refund Scheme (DRS) allows consumers to reclaim a refundable deposit when they return eligible empty packaging. These five terms explain how it works:\n\n01 Deposit: a small, refundable amount added to the price of an eligible product when it is bought. It is not a fee.\n02 DRS-eligible packaging: the bottles, cans and other packaging formats included in a scheme.\n03 Return point: where consumers hand back their empty, eligible packaging.\n04 Refund: the deposit paid back to the consumer when eligible packaging is returned.\n05 Return rate: the percentage of eligible packaging sold or placed on the market that is eventually returned through the scheme.\n\nThe terminology may vary across schemes, but these five terms provide a starting point for understanding the key elements of a Deposit Refund Scheme.\n\nWhich term do you hear most often?",
+ "hashtags": [
+  "#DepositRefundScheme",
+  "#DRS",
+  "#CircularEconomy",
+  "#EPR",
+  "#Recycling",
+  "#Recykal"
+ ]
+}

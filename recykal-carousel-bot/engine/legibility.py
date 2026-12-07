@@ -19,7 +19,7 @@ import build  # noqa: E402
 
 JS = """<script>document.fonts.ready.then(()=>{const R=[];document.querySelectorAll('.slide').forEach((s,i)=>{
 const b=s.getBoundingClientRect();const lines=[];
-s.querySelectorAll('.stack *, .box *').forEach(el=>{
+s.querySelectorAll('.stack *, .box *, .tx').forEach(el=>{
   const cs=getComputedStyle(el);
   for(const n of el.childNodes){ if(n.nodeType!==3||!n.textContent.trim()) continue;
     const r=document.createRange(); r.selectNodeContents(n);
