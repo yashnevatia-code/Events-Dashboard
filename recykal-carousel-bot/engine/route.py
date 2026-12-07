@@ -72,47 +72,22 @@ def band_svg(r, cover=False):
     return f'<svg class="route" width="1080" height="1080" viewBox="0 0 1080 1080" aria-hidden="true">{"".join(parts)}</svg>'
 
 
-# ───────── illustrated tiles (minimal layout): solid DRS-green tile, the original illustrations with their colours inverted ─────────
-_BODY = ("url(#glass)", "url(#metal)", "url(#gglass)", "#fff", "#eef3f1", "#f4faf7", "#e3eae7", "#e8eeeb")
-_LINE = ("#a9bab4", "#c3d0ca", "#1a6e50")
-_DARK = ("#0d1613", "#12302a", "#1d2b27")
-
-
-def _inv(name, cx, base, h):
-    """The illustration with green and white swapped: accents (labels, coin, cap) turn white, bodies take the tile's green, outlines go light mint."""
-    ow, oh, inner = L.OBJECTS[name]
-    inner = inner.replace(f'"{G}"', '"@A"')
-    for c in _BODY: inner = inner.replace(f'"{c}"', f'"{G}"')
-    for c in _LINE: inner = inner.replace(f'"{c}"', '"#cfeadd"')
-    for c in _DARK: inner = inner.replace(f'"{c}"', '"#035f43"')
-    inner = inner.replace('"@A"', '"#fff"')
-    w = ow * h / oh
-    return f'<svg x="{cx - w / 2:.1f}" y="{base - h:.1f}" width="{w:.1f}" height="{h:.1f}" viewBox="0 0 {ow} {oh}">{inner}</svg>'
-
-
-def _inv_gauge(cx, base, k):
-    R, sw = 82 * k, 20 * k
-    cy = base - R - sw / 2 - 4 * k
-    pt = lambda a: (cx + R * math.cos(a), cy + R * math.sin(a))
-    x0, y0 = pt(math.radians(-225)); xe, ye = pt(math.radians(45)); x1, y1 = pt(math.radians(-225 + 270 * 0.72))
-    return (f'<path d="M{x0:.1f} {y0:.1f}A{R:.1f} {R:.1f} 0 1 1 {xe:.1f} {ye:.1f}" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="{sw:.1f}" stroke-linecap="round"/>'
-            f'<path d="M{x0:.1f} {y0:.1f}A{R:.1f} {R:.1f} 0 1 1 {x1:.1f} {y1:.1f}" fill="none" stroke="#fff" stroke-width="{sw:.1f}" stroke-linecap="round"/>'
-            + _inv("bottle", cx, cy + 52 * k, 104 * k))
-
-
-def tile(kind, size=210, green=True):
-    s = size; u = s / 180.0; base = 150 * u
-    out = [f'<rect width="{s}" height="{s}" rx="{36 * u:.0f}" fill="{G}"/>']
+# ───────── small illustrated tiles (minimal layout) ─────────
+def tile(kind, size=210, green=False):
+    s = size; u = s / 180.0
+    bg = G if green else "#EAF6F0"
+    out = [f'<rect width="{s}" height="{s}" rx="{36 * u:.0f}" fill="{bg}"/>']
+    base = 150 * u
     if kind == "deposit":
-        out += [_inv("bottle", 66 * u, base, 134 * u), _inv("coin8", 126 * u, base, 74 * u)]
+        out += [_o("bottle", 66 * u, base, 134 * u), _o("coin8", 126 * u, base, 74 * u)]
     elif kind == "eligible":
-        out += [_inv("bottle", 50 * u, base, 118 * u), _inv("can", 95 * u, base, 74 * u), _inv("glass", 136 * u, base, 98 * u)]
+        out += [_o("bottle", 50 * u, base, 118 * u), _o("can", 95 * u, base, 74 * u), _o("glass", 136 * u, base, 98 * u)]
     elif kind == "return":
-        out += [_inv("machine", 90 * u, base + 4 * u, 128 * u)]
+        out += [_o("machine", 90 * u, base + 4 * u, 128 * u)]
     elif kind == "refund":
-        out += [_inv("coin8", 90 * u, 124 * u, 66 * u), L.icon("repeat", 90 * u, 90 * u, size=146 * u, sw=5 * u, color="#fff")]
+        out += [_o("coin8", 90 * u, 124 * u, 66 * u), L.icon("repeat", 90 * u, 90 * u, size=146 * u, sw=5 * u, color=G)]
     elif kind == "rate":
-        out += [_inv_gauge(90 * u, 164 * u, .74 * u)]
+        out += [_gauge(90 * u, 164 * u, .74 * u)]
     elif kind == "loop":
         out += [L.icon("repeat3", 90 * u, 92 * u, size=130 * u, sw=5.5 * u, color="#fff")]
     else:
