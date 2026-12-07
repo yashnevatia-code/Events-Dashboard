@@ -118,6 +118,27 @@ Accuracy rules (the content explains DRS and material recovery):
 
 If the images cannot be downloaded (`cdn.openart.ai` blocked by the environment: curl returns 403), STOP. Tell the user the host must be allowed (cloud environment menu in the title bar > Edit > Network access > add `cdn.openart.ai` under Allowed domains, or a broader level). Do not generate images you cannot review, and do not silently fall back to vector scenes or mocked images.
 
+## Typographic layout: illustrated entries (no photos, no OpenArt)
+
+Use when the user asks for a "normal post" / "no images" / "work on the creative", or for a glossary-style carousel (terms + definitions). Reference post: `posts/drs-five-terms/post.json` ("Five Terms That Help Explain a Deposit Refund Scheme"). The photography-led rule above does not apply to these posts; nothing is generated, so there are no alt texts and no credits are spent.
+
+**Slide types** (all use `layout "entries"`, built by `engine/build.py` + `engine/route.py` `tile()` + the `entries` block at the end of `engine/theme.css`):
+
+* **Cover:** `"heading"` (3 lines, `heading_size` 68, `heading_width` 980, green last line), `"body"` (the definition, `body_size` 29) and `"tiles": ["deposit","eligible","return","refund","rate"]`, a row of five illustrated tiles under the text. The headline starts at y=202 like every other design (user: "the main title should be up, just like our other designs"; a vertically centred cover was rejected). Tiles are 172 px, evenly spread over the 980 px width, no numbers.
+* **Term slides:** `"entries": [{"art": "deposit", "term": "DEPOSIT", "text": "definition with **green highlights**"}, ...]`, two per slide. Each entry = 210 px rounded tile (mint `#EAF6F0`, full-colour original illustration) on the left, term in 42 px ExtraBold caps and the definition in 28 px Regular on the right; a 2 px hairline separates entries. All slides start at the same height (top 190), so the term text lines up from slide to slide.
+* **Closing entry:** an entry slide may add `"closing": "sentence with **a highlighted phrase**"`. It renders under a hairline with a solid DRS-green tile holding a white recycling loop, and the sentence in **Regular 34 px** with the highlight in SemiBold green (user: all-bold closing text "isn't nice"). Do not make long closing sentences bold.
+
+**Tile art kinds** (`engine/route.py`, `tile(kind)`): `deposit` (bottle + ₹ coin), `eligible` (bottle, can, glass bottle), `return` (RVM machine), `refund` (₹ coin inside circling arrows), `rate` (partly filled ring around a bottle, deliberately without a number so no statistic is implied), `loop` (white loop on a green tile, used for the closing). New art kinds go in `tile()`; use the existing full-colour objects (`bottle can glass machine coin8 kiosk crate`) and keep a ~30 px inner margin. Use `coin8`, not `coin`: the library's `coin` uses Poppins Bold (700), which is outside the three allowed weights.
+
+**What the user rejected while building this (do not repeat):**
+* Outline numerals 01-05 as the hero, a 01-05 row on the cover, and "01"-"05" labels above terms: removed ("remove the 01, 02 ... 05"). Do not number the terms unless asked.
+* Heavy tinted cards, a continuous route line across slides with stations (too busy: "so ugly, simple, minimal and cool"), line-icon replacements for the illustrations ("I want these original ones only"), and colour-inverted green tiles with white illustrations ("go back to the original version"). Keep the full-colour originals on mint tiles.
+* Text must not end up cramped: definitions 28 px (never below 26), no widows on the last line (the CSS uses `text-wrap: pretty`).
+
+**Checks for this layout:** `python3 -I engine/legibility.py posts/<slug>/post.json` (all lines pass), `qa.json` problems empty, `pdffonts` shows only Poppins ExtraBold / SemiBold / Regular. The legibility script measures every `.tx` element, which is what the entries layout marks its text with.
+
+Older experiments still in the engine but not the current look: `cards` (numbered tint cards + green closing panel, `"cards": [...]`), `route` (illustrated stations on a green route that runs across slides, `"route": {...}`), `nums` (outline numeral row). They are kept for reference; prefer `entries`.
+
 ## Spec format
 
 ```json
