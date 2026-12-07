@@ -319,3 +319,6 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 .ents{ top:190px; justify-content:flex-start }
 .ent{ padding:66px 0 70px }
 .ed{ text-wrap:pretty }
+/* closing note: regular weight, not all bold */
+.ecl .eb p{ font-weight:400; font-size:34px; line-height:1.45; letter-spacing:0; text-wrap:balance }
+.ecl .g{ color:var(--drs); font-weight:600 }

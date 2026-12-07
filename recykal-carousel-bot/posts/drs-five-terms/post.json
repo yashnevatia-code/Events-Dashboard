@@ -22,13 +22,11 @@
   {
    "entries": [
     {
-     "num": "01",
      "term": "DEPOSIT",
      "text": "A small, **refundable amount** added to the price of an eligible product when it is bought. **It is not a fee.** It is paid back when the empty packaging is returned.",
      "art": "deposit"
     },
     {
-     "num": "02",
      "term": "DRS-ELIGIBLE PACKAGING",
      "text": "The bottles, cans and other packaging formats included in a scheme. What qualifies depends on **the scheme's rules**, including the materials and types of packaging it covers.",
      "art": "eligible"
@@ -38,13 +36,11 @@
   {
    "entries": [
     {
-     "num": "03",
      "term": "RETURN POINT",
      "text": "Where consumers **hand back their empty, eligible packaging**, such as a shop counter, a collection station or a reverse vending machine (RVM).",
      "art": "return"
     },
     {
-     "num": "04",
      "term": "REFUND",
      "text": "The deposit **paid back to the consumer** when eligible packaging is returned. It gives consumers **a meaningful reason to return.**",
      "art": "refund"
@@ -54,7 +50,6 @@
   {
    "entries": [
     {
-     "num": "05",
      "term": "RETURN RATE",
      "text": "The percentage of eligible packaging sold or placed on the market that is **eventually returned** through the scheme. It indicates how much of the packaging covered by the scheme is being brought back.",
      "art": "rate"

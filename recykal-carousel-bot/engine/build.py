@@ -241,7 +241,7 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
         main = f'{backdrop}<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
     elif layout == "entries":
         if s.get("entries"):
-            ents = "".join(f'<div class="ent"><div class="en">{R.tile(e["art"]) if e.get("art") else esc(e["num"])}</div><div class="eb">{('<div class="enum tx">' + esc(e["num"]) + '</div>') if e.get("art") else ""}<h2 class="et tx">{esc(e["term"])}</h2><p class="ed tx">{emph(e["text"], "g")}</p></div></div>' for e in s["entries"])
+            ents = "".join(f'<div class="ent"><div class="en">{R.tile(e["art"]) if e.get("art") else esc(e.get("num", ""))}</div><div class="eb">{('<div class="enum tx">' + esc(e["num"]) + '</div>') if e.get("num") and e.get("art") else ""}<h2 class="et tx">{esc(e["term"])}</h2><p class="ed tx">{emph(e["text"], "g")}</p></div></div>' for e in s["entries"])
             if s.get("closing"):
                 ents += f'<div class="ent ecl"><div class="en">{R.tile("loop", green=True)}</div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
             main = f'<div class="ents">{ents}</div>'
