@@ -1,0 +1,52 @@
+[
+ {
+  "slide": 1,
+  "layout": "entries",
+  "heading_px": 68,
+  "body_px": 29,
+  "heading_lines": 3,
+  "callout_px": null,
+  "callout_lines": 0,
+  "problems": []
+ },
+ {
+  "slide": 2,
+  "layout": "entries",
+  "heading_px": null,
+  "body_px": null,
+  "heading_lines": 0,
+  "callout_px": null,
+  "callout_lines": 0,
+  "problems": []
+ },
+ {
+  "slide": 3,
+  "layout": "entries",
+  "heading_px": null,
+  "body_px": null,
+  "heading_lines": 0,
+  "callout_px": null,
+  "callout_lines": 0,
+  "problems": []
+ },
+ {
+  "slide": 4,
+  "layout": "entries",
+  "heading_px": null,
+  "body_px": null,
+  "heading_lines": 0,
+  "callout_px": null,
+  "callout_lines": 0,
+  "problems": []
+ },
+ {
+  "slide": 5,
+  "layout": "text",
+  "heading_px": null,
+  "body_px": null,
+  "heading_lines": 0,
+  "callout_px": null,
+  "callout_lines": 0,
+  "problems": []
+ }
+]

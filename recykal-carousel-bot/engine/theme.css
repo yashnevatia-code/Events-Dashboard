@@ -322,3 +322,7 @@ html,body{ background:#fff; font-family:'Poppins',sans-serif; color:var(--ink); 
 /* closing note: regular weight, not all bold */
 .ecl .eb p{ font-weight:400; font-size:34px; line-height:1.45; letter-spacing:0; text-wrap:balance }
 .ecl .g{ color:var(--drs); font-weight:600 }
+/* closing-only slide */
+.endcard{ position:absolute; left:50px; top:196px; width:960px }
+.endcard p{ margin-top:48px; font-size:42px; line-height:1.4; font-weight:400; text-wrap:balance }
+.endcard .g{ color:var(--drs); font-weight:600 }

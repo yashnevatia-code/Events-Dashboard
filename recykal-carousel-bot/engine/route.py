@@ -73,6 +73,43 @@ def band_svg(r, cover=False):
 
 
 # ───────── small illustrated tiles (minimal layout) ─────────
+
+# ───────── stakeholder art (180x180 space, scaled with the tile) ─────────
+_ST, _LN, _FL = "#b6c4be", "#c3d0ca", "#dfe8e4"
+
+def _stake(kind):
+    if kind == "gov":
+        cols = "".join(f'<rect x="{x}" y="82" width="14" height="44" rx="2" fill="#fff" stroke="{_LN}" stroke-width="2.5"/>' for x in (38, 68, 98, 128))
+        return (f'<path d="M28 72L90 36l62 36z" fill="{_FL}" stroke="{_ST}" stroke-width="3" stroke-linejoin="round"/><circle cx="90" cy="60" r="7" fill="{G}"/>'
+                f'<rect x="30" y="74" width="120" height="8" rx="2" fill="#fff" stroke="{_LN}" stroke-width="2.5"/>{cols}'
+                f'<rect x="26" y="126" width="128" height="9" rx="2" fill="{_FL}" stroke="{_ST}" stroke-width="2.5"/>'
+                f'<rect x="20" y="135" width="140" height="12" rx="2" fill="{G}"/>')
+    if kind == "operator":
+        return (f'<rect x="32" y="32" width="116" height="104" rx="12" fill="#fff" stroke="{_LN}" stroke-width="3"/>'
+                f'<path d="M32 58V44a12 12 0 0 1 12-12h92a12 12 0 0 1 12 12v14z" fill="{G}"/><circle cx="48" cy="45" r="3.5" fill="#fff"/><circle cx="60" cy="45" r="3.5" fill="#fff" opacity=".6"/>'
+                f'<rect x="48" y="98" width="17" height="26" rx="3" fill="#cfe6db"/><rect x="74" y="84" width="17" height="40" rx="3" fill="#cfe6db"/><rect x="100" y="70" width="17" height="54" rx="3" fill="{G}"/>'
+                f'<circle cx="140" cy="132" r="19" fill="{G}" stroke="#fff" stroke-width="4"/><path d="M131 132l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    if kind == "producers":
+        return (f'<rect x="92" y="38" width="14" height="50" rx="2" fill="{_FL}" stroke="{_ST}" stroke-width="2.5"/>'
+                f'<rect x="26" y="84" width="88" height="64" fill="#fff" stroke="{_LN}" stroke-width="3"/>'
+                f'<path d="M26 84V58l29 18V58l29 18V58l30 18v8z" fill="{G}"/>'
+                f'<rect x="36" y="100" width="16" height="14" rx="2" fill="#cfe6db"/><rect x="60" y="100" width="16" height="14" rx="2" fill="#cfe6db"/><rect x="86" y="114" width="18" height="34" rx="2" fill="{G}"/>'
+                + L.fit("bottle", 120, 50, 44, 98, "bottom"))
+    if kind == "retailers":
+        return L.fit("kiosk", 12, 38, 104, 110, "bottom") + L.fit("machine", 110, 56, 60, 92, "bottom")
+    if kind == "consumers":
+        return (f'<path d="M26 150C26 108 44 94 68 94s42 14 42 56z" fill="{G}"/><path d="M52 94c4 10 28 10 32 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>'
+                f'<circle cx="68" cy="60" r="21" fill="#f1f5f3" stroke="{_ST}" stroke-width="3"/>'
+                + L.fit("bottle", 116, 46, 46, 104, "bottom"))
+    if kind == "collection":
+        return (f'<ellipse cx="90" cy="150" rx="74" ry="5" fill="#0b3d2e" opacity=".10"/>'
+                f'<rect x="16" y="58" width="94" height="66" rx="7" fill="{G}"/>' + L.icon("repeat3", 63, 91, size=54, sw=4.2, color="#fff") +
+                f'<path d="M114 76h24l20 22v26h-44z" fill="#fff" stroke="{_LN}" stroke-width="3" stroke-linejoin="round"/><path d="M122 84h13l12 14h-25z" fill="#cfe6db"/>'
+                f'<rect x="14" y="122" width="148" height="9" rx="3" fill="{_ST}"/>'
+                f'<circle cx="44" cy="134" r="14" fill="#1d2b27"/><circle cx="44" cy="134" r="6" fill="{_FL}"/><circle cx="134" cy="134" r="14" fill="#1d2b27"/><circle cx="134" cy="134" r="6" fill="{_FL}"/>')
+    return None
+
+
 def tile(kind, size=210, green=False):
     s = size; u = s / 180.0
     bg = G if green else "#EAF6F0"
@@ -88,6 +125,8 @@ def tile(kind, size=210, green=False):
         out += [_o("coin8", 90 * u, 124 * u, 66 * u), L.icon("repeat", 90 * u, 90 * u, size=146 * u, sw=5 * u, color=G)]
     elif kind == "rate":
         out += [_gauge(90 * u, 164 * u, .74 * u)]
+    elif _stake(kind) is not None:
+        out.append(f'<g transform="scale({u:.4f})">{_stake(kind)}</g>')
     elif kind == "loop":
         out += [L.icon("repeat3", 90 * u, 92 * u, size=130 * u, sw=5.5 * u, color="#fff")]
     else:

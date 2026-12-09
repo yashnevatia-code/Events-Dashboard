@@ -245,9 +245,11 @@ def render_slide(i, n, s, footer, logo_uri, progress=False, flat=None):
             if s.get("closing"):
                 ents += f'<div class="ent ecl"><div class="en">{R.tile("loop", green=True)}</div><div class="eb"><p class="tx">{emph(s["closing"], "g")}</p></div></div>'
             main = f'<div class="ents">{ents}</div>'
+        elif s.get("closing"):      # closing slide: big loop tile + the note
+            main = (f'<div class="endcard">{R.tile("loop", 250)}<p class="tx">{emph(s["closing"], "g")}</p></div>')
         elif s.get("tiles"):
             main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
-                    '<div class="tiles">' + "".join(R.tile(k, 172) for k in s["tiles"]) + '</div>')
+                    '<div class="tiles">' + "".join(R.tile(k, s.get("tile_size", 172)) for k in s["tiles"]) + '</div>')
         else:
             main = (f'<div class="stack"{sstyle}>{heading}{rule}{body}</div>'
                     + ('<div class="nums"><i></i>' + "".join(f'<span class="tx">{esc(n)}</span>' for n in s["nums"]) + '</div>' if s["nums"] else ""))
@@ -381,7 +383,7 @@ def validate(spec):
     sl = spec.get("slides") or []
     if not ((1 if spec.get("draft") else 2) <= len(sl) <= 12): errs.append(f"need 2-12 slides, got {len(sl)}")
     for i, s in enumerate(sl, 1):
-        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards") or s.get("terms") or s.get("entries")): errs.append(f"slide {i}: no text")
+        if not (s.get("heading") or s.get("body") or s.get("bullets") or s.get("cards") or s.get("terms") or s.get("entries") or s.get("closing")): errs.append(f"slide {i}: no text")
         if s.get("callout") and not s["callout"].get("text"): errs.append(f"slide {i}: callout needs text")
         v = s.get("visual")
         if v and "scene" in v and v["scene"] not in S.SCENES: errs.append(f"slide {i}: unknown scene '{v['scene']}'")

@@ -1,0 +1,79 @@
+{
+ "slug": "drs-stakeholders",
+ "title": "Recykal – Six Stakeholders Behind a Deposit Refund Scheme",
+ "progress": true,
+ "slides": [
+  {
+   "heading": "SIX STAKEHOLDERS\nBEHIND A\n**DEPOSIT REFUND SCHEME**",
+   "heading_size": 68,
+   "heading_width": 980,
+   "body": [
+    "A Deposit Refund Scheme (DRS) works because several participants each play a part. These six stakeholders **help drive it** and are involved at different stages."
+   ],
+   "body_size": 29,
+   "tiles": [
+    "gov",
+    "operator",
+    "producers",
+    "retailers",
+    "consumers",
+    "collection"
+   ],
+   "tile_size": 150
+  },
+  {
+   "entries": [
+    {
+     "art": "gov",
+     "term": "GOVERNMENT AND REGULATORS",
+     "text": "Establish the **legal framework** for the scheme, set its requirements and targets, and oversee compliance."
+    },
+    {
+     "art": "operator",
+     "term": "SCHEME OPERATORS",
+     "text": "Coordinate and manage the scheme, including its **financial, operational and administrative** processes. Depending on the country, this role may be called an administrator or a coordinator."
+    }
+   ]
+  },
+  {
+   "entries": [
+    {
+     "art": "producers",
+     "term": "PRODUCERS AND BRAND OWNERS",
+     "text": "Producers, brand owners and importers **register covered products**, meet packaging requirements and, in many schemes, contribute to financing the scheme."
+    },
+    {
+     "art": "retailers",
+     "term": "RETAILERS AND RETURN POINTS",
+     "text": "Retailers sell eligible products and collect the deposit. Where designated, retailers and other return point operators **accept returned packaging** and help facilitate refunds."
+    }
+   ]
+  },
+  {
+   "entries": [
+    {
+     "art": "consumers",
+     "term": "CONSUMERS",
+     "text": "Pay the deposit when they buy an eligible product and **return the empty packaging** to claim the refund."
+    },
+    {
+     "art": "collection",
+     "term": "COLLECTION AND RECYCLING PARTNERS",
+     "text": "Collect returned packaging and transport it from return points to sorting or processing facilities, where it is **sorted and processed** for recycling and reuse."
+    }
+   ]
+  },
+  {
+   "closing": "Roles and names can differ from one scheme to another, but **each stakeholder has a part** in making a Deposit Refund Scheme work."
+  }
+ ],
+ "caption": "Who is involved in a Deposit Refund Scheme?\n\nA Deposit Refund Scheme (DRS) works because several participants each play a part. These six stakeholders help drive it:\n\nGovernment and regulators: establish the legal framework, set requirements and targets, and oversee compliance.\nScheme operators: coordinate and manage the scheme, including its financial, operational and administrative processes.\nProducers and brand owners: register covered products, meet packaging requirements and, in many schemes, contribute to financing the scheme.\nRetailers and return points: sell eligible products, collect the deposit and, where designated, accept returned packaging.\nConsumers: pay the deposit and return the empty packaging to claim the refund.\nCollection and recycling partners: collect and transport returned packaging to sorting or processing facilities.\n\nRoles and names can differ from one scheme to another, but each stakeholder has a part in making a Deposit Refund Scheme work.\n\nWhich of these roles do you think is the most visible to consumers?",
+ "hashtags": [
+  "#DepositRefundScheme",
+  "#DRS",
+  "#CircularEconomy",
+  "#EPR",
+  "#Recycling",
+  "#Recykal"
+ ]
+}
