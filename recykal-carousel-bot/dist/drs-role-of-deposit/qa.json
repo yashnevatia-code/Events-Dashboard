@@ -2,8 +2,8 @@
  {
   "slide": 1,
   "layout": "bgphoto",
-  "heading_px": 48,
-  "body_px": 26,
+  "heading_px": 56,
+  "body_px": 30,
   "heading_lines": 4,
   "callout_px": null,
   "callout_lines": 0,
@@ -12,9 +12,9 @@
  {
   "slide": 2,
   "layout": "bgphoto",
-  "heading_px": 44,
-  "body_px": 26,
-  "heading_lines": 3,
+  "heading_px": 48,
+  "body_px": 30,
+  "heading_lines": 4,
   "callout_px": null,
   "callout_lines": 0,
   "problems": []
@@ -23,7 +23,7 @@
   "slide": 3,
   "layout": "bgphoto",
   "heading_px": 40,
-  "body_px": 26,
+  "body_px": 30,
   "heading_lines": 4,
   "callout_px": null,
   "callout_lines": 0,

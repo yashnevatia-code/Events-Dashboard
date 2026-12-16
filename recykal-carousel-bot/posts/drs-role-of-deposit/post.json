@@ -6,13 +6,11 @@
  "slides": [
   {
    "heading": "THE ROLE OF THE\nDEPOSIT IN A\n**DEPOSIT REFUND\nSCHEME**",
-   "heading_size": 54,
+   "heading_size": 56,
    "heading_width": 560,
    "body": "In a Deposit Refund Scheme (DRS), a **nominal refundable deposit** is added to eligible packaged products, which is returned to consumers once they bring back the empty packaging.",
-   "body_size": 26,
-   "lead": "But how does this simple mechanism influence what consumers do after consumption?",
-   "lead_size": 32,
-   "text_width": 440,
+   "body_size": 30,
+   "text_width": 470,
    "visual": {
     "image": "images/slide-1.jpg",
     "kind": "bg"
@@ -26,13 +24,10 @@
   },
   {
    "heading": "A REASON TO\n**BRING PACKAGING\nBACK.**",
-   "heading_size": 44,
-   "body_size": 26,
+   "heading_size": 48,
+   "body_size": 30,
    "text_width": 360,
-   "body": [
-    "When consumers know they can reclaim their deposit by returning eligible empty packaging, they have an **added reason** to hold on to it rather than discard it.",
-    "This makes the deposit an **important motivator** for participation."
-   ],
+   "body": "When consumers know they can reclaim their deposit by returning eligible empty packaging, they have an **added reason** to hold on to it rather than discard it.",
    "visual": {
     "image": "images/slide-2.jpg",
     "kind": "bg"
@@ -48,13 +43,10 @@
   {
    "heading": "FROM A\nONE-TIME RETURN\nTO **A REPEATED\nACTION.**",
    "heading_size": 40,
-   "body_size": 26,
+   "body_size": 30,
    "text_width": 350,
    "heading_width": 440,
-   "body": [
-    "Every successful return **reinforces the connection** between consumption and responsible disposal.",
-    "With **convenient return points** and a **reliable refund process**, this action can gradually become part of everyday behaviour."
-   ],
+   "body": "With **convenient return points** and a **reliable refund process**, this action can gradually become part of everyday behaviour.",
    "visual": {
     "image": "images/slide-3.jpg",
     "kind": "bg"
@@ -90,7 +82,7 @@
    "alt": "A worker beside neatly stacked crates and bales of empty bottles and cans in a recovery facility."
   }
  ],
- "caption": "The role of the deposit in a Deposit Refund Scheme.\n\nIn a Deposit Refund Scheme (DRS), a nominal refundable deposit is added to eligible packaged products, which is returned to consumers once they bring back the empty packaging. But how does this simple mechanism influence what consumers do after consumption?\n\nWhen consumers know they can reclaim their deposit by returning eligible empty packaging, they have an added reason to hold on to it rather than discard it. This makes the deposit an important motivator for participation.\n\nEvery successful return reinforces the connection between consumption and responsible disposal. With convenient return points and a reliable refund process, this action can gradually become part of everyday behaviour.\n\nBy encouraging consumers to return empty packaging, the deposit helps connect individual actions with a larger collection and recycling system. It gives people a reason to return today while building a habit for tomorrow.\n\nSwipe through to follow the journey, from purchase to collection and recovery.",
+ "caption": "The role of the deposit in a Deposit Refund Scheme.\n\nIn a Deposit Refund Scheme (DRS), a nominal refundable deposit is added to eligible packaged products, which is returned to consumers once they bring back the empty packaging.\n\nWhen consumers know they can reclaim their deposit by returning eligible empty packaging, they have an added reason to hold on to it rather than discard it.\n\nWith convenient return points and a reliable refund process, this action can gradually become part of everyday behaviour.\n\nBy encouraging consumers to return empty packaging, the deposit helps connect individual actions with a larger collection and recycling system. It gives people a reason to return today while building a habit for tomorrow.\n\nSwipe through to follow the journey, from purchase to collection and recovery.",
  "hashtags": [
   "#DepositRefundScheme",
   "#DRS",
