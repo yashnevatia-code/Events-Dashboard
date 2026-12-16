@@ -12,7 +12,7 @@
  {
   "slide": 2,
   "layout": "bgphoto",
-  "heading_px": 40,
+  "heading_px": 44,
   "body_px": 30,
   "heading_lines": 2,
   "callout_px": null,
@@ -22,7 +22,7 @@
  {
   "slide": 3,
   "layout": "bgphoto",
-  "heading_px": 40,
+  "heading_px": 44,
   "body_px": 30,
   "heading_lines": 4,
   "callout_px": null,
