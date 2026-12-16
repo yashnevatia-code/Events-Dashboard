@@ -60,7 +60,9 @@ def callout_html(c):
     ic = L.icon(c.get("icon", "arrow"), 32, 32, size=c.get("icon_size", 34), sw=c.get("icon_sw", 3.4), color=("#fff" if style == "line" else L.G))
     size = c.get("size")
     fs = size or 25      # the page script shrinks it (min 22) if it would run to 3 lines
-    return (f'<div class="box {style}"><div class="ico"><svg width="64" height="64" viewBox="0 0 64 64">{ic}</svg></div>'
+    w = c.get("width")   # optional box width in px (default: full text width); box stays left-aligned
+    wst = f' style="right:auto;width:{int(w)}px"' if w else ""
+    return (f'<div class="box {style}"{wst}><div class="ico"><svg width="64" height="64" viewBox="0 0 64 64">{ic}</svg></div>'
             f'<p style="font-size:{fs}px">{emph(c["text"], "g")}</p></div>')
 
 def visual_html(v):
