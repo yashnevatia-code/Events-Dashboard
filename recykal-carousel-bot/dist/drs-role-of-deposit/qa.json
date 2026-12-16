@@ -12,9 +12,9 @@
  {
   "slide": 2,
   "layout": "bgphoto",
-  "heading_px": 48,
+  "heading_px": 40,
   "body_px": 30,
-  "heading_lines": 4,
+  "heading_lines": 2,
   "callout_px": null,
   "callout_lines": 0,
   "problems": []
