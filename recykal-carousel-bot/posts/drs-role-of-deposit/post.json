@@ -48,8 +48,10 @@
    "heading_width": 440,
    "body": "With **convenient return points** and a **reliable refund process**, this action can gradually become part of everyday behaviour.",
    "visual": {
-    "image": "images/slide-3.jpg",
-    "kind": "bg"
+    "image": "images/slide-3-rvm3.jpg",
+    "kind": "bg",
+    "zoom": 1.1,
+    "origin": "55% 0%"
    },
    "veil_soft": {
     "a": 1.0,
