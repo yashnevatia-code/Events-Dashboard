@@ -1,17 +1,18 @@
 BEYOND THE REFUND: UNDERSTANDING THE STAKEHOLDERS BEHIND A DEPOSIT REFUND SCHEME
 Replace [LINK] with the blog URL (add a different UTM tag per platform if you want to track them).
 All points below come from the blog and newsletter text. No figures or claims were added.
+Every caption opens with what the blog is about, because LinkedIn, Instagram and Facebook cut the text after the first lines.
 
 IMAGE 1 (1-instagram-facebook.png, 1080x1350)  ->  INSTAGRAM and FACEBOOK
 IMAGE 2 (2-linkedin-x.png, 1080x1080)          ->  X
 IMAGE 3 (3-linkedin-16x9-1920x1080.png)        ->  LINKEDIN
 
 ==================== LINKEDIN ====================
-What happens to a bottle or can after we finish using it? And what encourages us to return it instead of throwing it away?
+Beyond the refund: who makes a Deposit Refund Scheme (DRS) work?
 
-For consumers, a Deposit Refund Scheme (DRS) may begin with paying a nominal refundable deposit and end with receiving a refund. For the packaging, that is only one part of a longer journey.
+Regulators, scheme operators, producers, retailers, consumers, logistics partners and recyclers each play a part, and every stage must connect with the next.
 
-In our latest blog, we follow that journey and the participants behind each stage:
+In our latest blog, we follow the journey of the packaging and the participants behind each stage:
 
 ▪ Government and regulatory authorities set the rules
 ▪ A scheme operator coordinates day-to-day operations
@@ -20,7 +21,7 @@ In our latest blog, we follow that journey and the participants behind each stag
 ▪ Consumers bring eligible packaging back, because a scheme can recover only what is returned
 ▪ Collection and logistics partners, sorting facilities and recyclers turn it into secondary raw materials
 
-Technology and data hold it together, from product registration to RVMs and tracking platforms. And collecting packaging does not automatically mean it has been recycled. Every stage must connect with the next for the scheme to work.
+For consumers, a DRS may begin with paying a nominal refundable deposit and end with a refund. For the packaging, that is only one part of a longer journey. Technology and data hold it together, and collecting packaging does not automatically mean it has been recycled.
 
 No single participant can deliver this alone. A DRS is more than a way to encourage returns. It is a system designed to bring packaging back into circulation.
 
@@ -31,21 +32,19 @@ Read the full blog: [LINK]
 (Optional: post without the link and put "Read the full blog: [LINK]" in the first comment instead. LinkedIn tends to show link-free posts to more people.)
 
 ==================== X ====================
-A DRS may begin with paying a deposit and end with a refund. For the packaging, that is only one part of the journey.
+Beyond the refund: who makes a Deposit Refund Scheme (DRS) work?
 
-Regulators, scheme operators, producers, retailers, consumers, logistics partners and recyclers each play a role, and every stage must connect with the next.
+Regulators, scheme operators, producers, retailers, consumers, logistics partners and recyclers each play a part, and every stage must connect with the next.
 
-Our latest blog walks through who does what:
+Our latest blog explains who does what:
 [LINK]
 
 #DRS #CircularEconomy
 
 ==================== INSTAGRAM ====================
-What happens to a bottle or can after we finish using it? 🌍
+Beyond the refund: who makes a Deposit Refund Scheme (DRS) work? ♻️
 
-In a Deposit Refund Scheme (DRS), you pay a nominal refundable deposit when you buy a product and get it back when you return the empty packaging.
-
-But the refund is only one part of the journey. 👇
+In a DRS, you pay a nominal refundable deposit when you buy a product and get it back when you return the empty packaging. But the refund is only one part of the journey. 👇
 
 🏛️ Regulators set the rules
 🏭 Producers register products
@@ -62,11 +61,11 @@ Read the full blog 🔗 Link in bio: [LINK]
 #DepositRefundScheme #DRS #CircularEconomy #Recycling #Sustainability #EPR #Recykal
 
 ==================== FACEBOOK ====================
-What happens to a bottle or can after we finish using it, and what encourages us to return it instead of throwing it away?
+Beyond the refund: who makes a Deposit Refund Scheme (DRS) work?
 
-In a Deposit Refund Scheme (DRS), consumers pay a nominal refundable deposit when they buy a product and get it back when they return the empty packaging. But the journey does not end with the refund.
+Governments set the rules, a scheme operator coordinates operations, producers register products, retailers provide return points, consumers bring packaging back, and logistics partners and recyclers turn it into usable material. Every stage must connect with the next.
 
-Governments set the rules, a scheme operator coordinates operations, producers register products, retailers provide return points, consumers bring packaging back, and logistics partners and recyclers turn it into usable material. No single participant can deliver this alone.
+In a DRS, consumers pay a nominal refundable deposit when they buy a product and get it back when they return the empty packaging. But the journey does not end with the refund, and no single participant can deliver it alone.
 
 Our latest blog walks through each role and how they connect.
 
