@@ -3,9 +3,8 @@ Replace [LINK] with the blog URL (add a different UTM tag per platform if you wa
 All points below come from the blog and newsletter text. No figures or claims were added.
 Every caption opens with what the blog is about, because LinkedIn, Instagram and Facebook cut the text after the first lines.
 
-IMAGE 1 (1-instagram-facebook.png, 1080x1350)  ->  INSTAGRAM and FACEBOOK
-IMAGE 2 (2-linkedin-x.png, 1080x1080)          ->  X
-IMAGE 3 (3-linkedin-16x9-1920x1080.png)        ->  LINKEDIN
+IMAGE 1 (1-instagram-facebook.png, 1080x1350, content on top, image below)  ->  INSTAGRAM and FACEBOOK
+IMAGE 2 (2-linkedin-x.png, 1920x1080 16:9, text left, image right)          ->  LINKEDIN and X
 
 ==================== LINKEDIN ====================
 Beyond the refund: who makes a Deposit Refund Scheme (DRS) work?
